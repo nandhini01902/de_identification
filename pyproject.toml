@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deid"
+version = "1.0.0"
+description = "Capstone 2: PHI de-identification and controlled re-identification"
+requires-python = ">=3.10"
+
+[project.scripts]
+deid = "deid.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

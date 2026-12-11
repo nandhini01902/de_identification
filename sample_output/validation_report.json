@@ -1,0 +1,188 @@
+{
+  "run_at": "2026-12-11T10:28:19+00:00",
+  "documents": 2000,
+  "detector_sources": [
+    "presidio+spacy",
+    "custom-recognizers"
+  ],
+  "runtime_seconds": 330.4,
+  "scorecard": [
+    {
+      "metric": "PHI recall (overall)",
+      "value": 1.0,
+      "target": "\u2265 0.99",
+      "pass": true
+    },
+    {
+      "metric": "PHI recall (worst category)",
+      "value": 1.0,
+      "target": "\u2265 0.99",
+      "pass": true
+    },
+    {
+      "metric": "Precision",
+      "value": 0.9969,
+      "target": "\u2265 0.90",
+      "pass": true
+    },
+    {
+      "metric": "F2 score",
+      "value": 0.9994,
+      "target": "\u2265 0.97",
+      "pass": true
+    },
+    {
+      "metric": "Leakage rate (PHI per 1,000 pages)",
+      "value": 0.0,
+      "target": "Trending to 0",
+      "pass": true
+    },
+    {
+      "metric": "Image residual rate (audited sample)",
+      "value": 0.0,
+      "target": "0",
+      "pass": true
+    },
+    {
+      "metric": "Pseudonym consistency",
+      "value": 1.0,
+      "target": "100%",
+      "pass": true
+    },
+    {
+      "metric": "Round-trip accuracy",
+      "value": 1.0,
+      "target": "100%",
+      "pass": true
+    },
+    {
+      "metric": "k-anonymity (min class size)",
+      "value": 5,
+      "target": "k \u2265 5",
+      "pass": true
+    },
+    {
+      "metric": "Linkage attack success rate",
+      "value": 0.0,
+      "target": "\u2264 1%",
+      "pass": true
+    },
+    {
+      "metric": "Utility loss (key-field F1 points)",
+      "value": 0.04,
+      "target": "\u2264 2 points",
+      "pass": true
+    }
+  ],
+  "detection": {
+    "recall": 1.0,
+    "precision": 0.9969,
+    "f2": 0.9994,
+    "tp_tokens": 150624,
+    "fp_tokens": 462,
+    "fn_tokens": 0,
+    "recall_per_category": {
+      "ADDRESS": 1.0,
+      "AGE": 1.0,
+      "DATE": 1.0,
+      "EMAIL": 1.0,
+      "HOSPITAL": 1.0,
+      "ID": 1.0,
+      "LOCATION": 1.0,
+      "MRN": 1.0,
+      "PERSON": 1.0,
+      "PHONE": 1.0,
+      "SSN": 1.0,
+      "URL": 1.0,
+      "ZIP": 1.0
+    },
+    "gold_entities": 61266,
+    "leaked_entities": 0,
+    "leaked_by_category": {},
+    "pages": 2000,
+    "leakage_per_1000_pages": 0.0
+  },
+  "literal_phi_strings_surviving": 15,
+  "pseudonyms": {
+    "entities_checked": 7611,
+    "entities_consistent": 7611,
+    "name_tokens_checked": 1445,
+    "name_tokens_consistent": 1445,
+    "consistency": 1.0,
+    "round_trip_docs_ok": 2000,
+    "access_control": "OK - unauthorised user denied and logged",
+    "wrong_key": "OK - wrong key cannot open vault"
+  },
+  "images": {
+    "audited_pages": 100,
+    "gold_phi_words": 5222,
+    "residual_words": 0,
+    "pages_with_residual": 0,
+    "image_residual_rate": 0.0
+  },
+  "risk": {
+    "k_target": 5,
+    "quasi_identifiers": [
+      "age",
+      "gender",
+      "zip",
+      "admission date"
+    ],
+    "before_generalisation": {
+      "k_min": 1,
+      "equivalence_classes": 2000,
+      "mean_class_size": 1.0,
+      "records_unique": 2000,
+      "prosecutor_risk_max": 1.0,
+      "prosecutor_risk_avg": 1.0,
+      "released_records": 2000,
+      "attacker_claims": 1383,
+      "correct_reidentifications": 1362,
+      "linkage_success_rate": 0.681,
+      "attack_precision": 0.9848,
+      "registry_size": 7400
+    },
+    "after_generalisation": {
+      "k_min": 5,
+      "equivalence_classes": 157,
+      "mean_class_size": 12.42,
+      "records_unique": 0,
+      "prosecutor_risk_max": 0.2,
+      "prosecutor_risk_avg": 0.0805,
+      "levels": {
+        "age": 2,
+        "zip": 1,
+        "date": 3,
+        "gender": 1
+      },
+      "suppressed_records": 50,
+      "suppression_rate": 0.025,
+      "released_records": 1950,
+      "attacker_claims": 0,
+      "correct_reidentifications": 0,
+      "linkage_success_rate": 0.0,
+      "attack_precision": 0.0,
+      "registry_size": 7400
+    },
+    "direct_identifier_linkage_on_notes": {
+      "patients": 2000,
+      "patients_with_name_ssn_or_mrn_in_output": 0
+    }
+  },
+  "utility": {
+    "before": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "after": {
+      "precision": 0.9996,
+      "recall": 0.9996,
+      "f1": 0.9996
+    },
+    "utility_loss_points": 0.04
+  },
+  "leakage_history": [
+    0.0
+  ]
+}
